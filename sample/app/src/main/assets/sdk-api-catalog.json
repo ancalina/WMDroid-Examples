@@ -8,6 +8,10 @@
     "description": "Export this provider with the discovery action and VERSION metadata=1.\nPublic rows only: callers other than the launcher may query an exported provider.\nNo module view code executes in the host: custom content uses standard RemoteViews layouts.\nRow actions must name an exported activity in your package."
   },
   {
+    "name": "WmAccountsView",
+    "description": "WM6.1 Messaging account picker: icon, account name with unread count, and an\noptional second line (outres 31795/31796 setup row). Owner supplies rows."
+  },
+  {
     "name": "WmAgendaView",
     "description": "Shared single-day native Agenda presentation, in logical VGA pixels.\ncaldll 029144F8 supplies the two text lines; 029143F8/0291BE38 font spacing;\n0292085C/0292011C the read-only DAYVIEWSTRIP. No PIM queries or exported tags.\nList font roles51/52/57 and the strip's stock-derived seven-point font\n(SHCreateSystemFont(0,7,0):7 is point size, not a role) currently share the\nsupplied regular Android face: list24px, seven-point strip19px at logical192 DPI; final native GDI metrics/face are unverified.\nAndroid font\nextents and all-day padding/border are adaptations. Native strip phase and\ndiscrete easing arithmetic are retained; Android dispatch cadence is not\nmeasured WM hardware cadence. The optional native date footer is absent."
   },
@@ -34,6 +38,10 @@
   {
     "name": "WmAssets",
     "description": "Cataloged artwork and media, available without a launcher process or provider.\nOptional catalogs are streamed once per app/pack generation, then kept immutable.\nMissing catalogs yield an empty inventory. Catalogs are bounded4MiB/8192 entries; previews8MiB/4MP.\nNative dimensions, names and IDs are preserved; requestedPixels only reduces\nthe decoded preview. AVI/WAVE and original GIF/JPEG/CUR bytes use open()."
+  },
+  {
+    "name": "WmAttendeesView",
+    "description": "Read-only grouped attendee roster. Owner supplies data and owns meeting actions."
   },
   {
     "name": "WmBar",
@@ -81,7 +89,7 @@
   },
   {
     "name": "WmCalendarPicker",
-    "description": "Shared non-platform month dropdown. Caller places and dismisses it.\nFont-derived client extent uses the native logical192DPI formula."
+    "description": "Shared non-platform date dropdown. Caller places and dismisses it; nested\nmonth commands use the enclosing window popup layer or nearest FrameLayout.\nFont-derived client extent uses the native logical192DPI formula."
   },
   {
     "name": "WmCalendarSymbols",
@@ -98,6 +106,10 @@
   {
     "name": "WmCategoryPicker",
     "description": "PIM category checked-list draft. The owner supplies its catalog, New/OK/Cancel\ncommands and persistence. Android collation/row metrics replace native NLS/GDI."
+  },
+  {
+    "name": "WmChangeHistory",
+    "description": "Field-keyed, bounded undo/redo. Callers supply immutable snapshots and apply returned changes."
   },
   {
     "name": "WmChoice",
@@ -196,6 +208,10 @@
     "description": "Full-client name-entry dialog; host hides its commands while this owns them.\nNative Media template114: existing title, white client, Done/Cancel footer.\nParent surface and decoder remain attached."
   },
   {
+    "name": "WmLineScrollView",
+    "description": "ScrollView under the retro line policy (WmRetro.lineScroll): a drag moves by whole rows\n(GWES list top index), release stops without a fling and keys jump without animation.\nWith the policy off it is a plain ScrollView."
+  },
+  {
     "name": "WmListSettingsPane",
     "description": "Shared list plus right-side command column for Today and Start settings.\nControl relationships follow shellres14421; dimensions retain the current\nprovisional VGA adaptation. At480px the list is296px; extra width goes to\nthe list while commands retain their VGA size and right-edge alignment.\nThe owner supplies scrolling, selection, commands and persistence."
   },
@@ -280,6 +296,10 @@
     "description": "SHBoxEx popup body; coordinates follow AYGSHELL03855938/038566D0.\nSupply plain content or a WmPaint wrapper, then attach to a modal overlay."
   },
   {
+    "name": "WmProgressBar",
+    "description": "msctls_progress32 without PBS_SMOOTH: a black frame and blocks in the selection colour.\nBlock width is two thirds of the inner height, separated by a two-pixel gap (one VGA unit)."
+  },
+  {
     "name": "WmPropertySheet",
     "description": "Caller-owned property pages with the shared bottom tab strip. Pages stay\nattached when hidden; this control owns no footer, scrolling or page state."
   },
@@ -301,7 +321,7 @@
   },
   {
     "name": "WmRadioMenu",
-    "description": "Shared command/radio popup body. Row44/padding32,12/dot8 remain provisional VGA\nmetrics. The14px submenu mask/placement trace GWES BITMAP5 at192dpi\nwith default WidgSz=0; separator9px/1px rule remains an adaptation.\nSelection callbacks use entry indices."
+    "description": "Shared command/radio popup body. Literal radio row44/padding32,12/dot8 remain provisional VGA\nmetrics. The14px submenu mask/placement trace GWES BITMAP5 at192dpi\nwith default WidgSz=0; separator9px/1px rule remains an adaptation.\nSelection callbacks use entry indices."
   },
   {
     "name": "WmRecurrenceChoice",
@@ -326,6 +346,10 @@
   {
     "name": "WmResources",
     "description": "Shared local pack resolver. Prepare/install on a worker before rendering.\nMissing assets use packaged defaults when available.\nIndependent WM applets can mirror the host's data-only snapshot on a worker."
+  },
+  {
+    "name": "WmRetro",
+    "description": "Old-device presentation switches. The shell pushes them; views read them on the UI thread.\nThey imitate the limits of a 2008 Pocket PC (16-bit panel, list scrolling by whole rows), never its speed."
   },
   {
     "name": "WmScrollBar",
@@ -369,15 +393,19 @@
   },
   {
     "name": "WmTabDrawable",
-    "description": "Bottom property-sheet tab: selected face joins the white page, no top edge."
+    "description": "Bottom property-sheet tab (commctrl TCS_BOTTOM, WM6): each tab owns only its right separator,\nso neighbours share one line; the selected face joins the white page with no top edge."
   },
   {
     "name": "WmTabStrip",
-    "description": "Shared property-sheet tabs in logical VGA; native font/DLU metrics remain provisional."
+    "description": "Bottom property-sheet tabs in logical VGA, sized from the active font."
   },
   {
     "name": "WmTaskEditor",
     "description": "Task card core from PIMDLG 20007/20044. Owner saves values and supplies shell commands.\nInactive rows follow the captured VGA PIM card; ordinary date coupling follows the recovered task owner.\nshortcut: recurrence and native category database services are not ported."
+  },
+  {
+    "name": "WmTasksView",
+    "description": "WM6.1 Tasks list client: optional entry bar (outres 5018), then rows of\ncompletion box, priority mark, subject and optional due date. The owner keeps\nstorage, sort and filter; rows carry the owner's index back."
   },
   {
     "name": "WmThreeStateCheck",
@@ -401,7 +429,11 @@
   },
   {
     "name": "WmTouchSoundOptions",
-    "description": "Supported Screen controls from shellres dialog14399; caller owns persistence.\nShared row metrics adapt the template; this is not the full Sounds CPL."
+    "description": "Sounds page from shellres dialog14399 in template order; caller owns persistence.\nOnly Screen taps (653-655) is live. Events, Programs and Notifications follow the Android\nvolume streams and Hardware buttons has no Android sound, so those rows are shown disabled."
+  },
+  {
+    "name": "WmTrackBar",
+    "description": "Discrete GDI trackbar in logical VGA pixels: sunken channel, square thumb, ticks at tenths.\nValues snap to the step for touch and arrow keys alike; Change runs only on a new value."
   },
   {
     "name": "WmTrayClock",
@@ -422,6 +454,10 @@
   {
     "name": "WmVolumeFeedback",
     "description": "VoiceBar 2655A20: Quietest at step1, SystemDefault at2..4, Loudest at5.\nDefault.wav is a ROM fallback: the SystemDefault runtime alias is not recovered.\nIndependent pools route previews to media/ring without changing global volumes."
+  },
+  {
+    "name": "WmWaitCursor",
+    "description": "Native busy wheel centred in its bounds, as SetCursor(IDC_WAIT) shows it.\nFrames are shellres.192 bitmaps 4896-4911 (pack role status/wait/wait-NN.png, 64x64 VGA pixels).\nWithout a pack an authored four-colour wheel is drawn. The view never consumes touches."
   },
   {
     "name": "WmWindow",

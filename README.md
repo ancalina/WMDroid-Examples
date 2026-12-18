@@ -2,34 +2,35 @@
 
 [한국어](README.ko.md)
 
-Three Android apps consume the published WMDroid SDK AAR. SDK implementation sources and the AAR are not included in this repository.
+Three Android apps built against the published WMDroid SDK AAR. This repository holds no SDK sources and no AAR.
 
 | Project | Android package | Contents |
 | --- | --- | --- |
-| `sample/` | `me.ancal.wmdroid.sample` | Shared controls, shell and a Today provider |
+| `sample/` | `me.ancal.wmdroid.sample` | SDK controls, the shell and a Today provider |
 | `widgets/` | `me.ancal.wmdroid.widgets` | Weather, transit, public Splatoon 3 schedules and battery Today modules |
 | `today-probe/` | `org.example.todayprobe` | Counter and status Today providers |
 
 ## UI laboratory
 
-Install [WMDroid-Examples.apk](https://github.com/ancalina/WMDroid-Examples/releases/latest) and open **WMDroid SDK sample → UI laboratory**. The original sample and its Today counter remain available.
+Install [WMDroid-Examples.apk](https://github.com/ancalina/WMDroid-Examples/releases/latest), then open **WMDroid SDK sample → UI laboratory**. It has 54 entries. They use the launcher's font, theme and resource pack, or the SDK defaults when no launcher is installed.
 
-The laboratory has 47 entries. Controls use the launcher’s font, theme and resource pack. A launcher is optional; without one, the SDK uses its defaults.
-
-| Examples | Controls |
+| Group | Examples |
 | --- | --- |
-| Input | Text, buttons, check boxes, three-state checks, radio buttons, choices, date/time fields, categories |
-| Navigation | Tabs, wizard, popup menus, submenus, input dialogs, message boxes, scrolling, finger mouse |
-| Today | Rows, multiple text lines and divider policy |
-| PIM | Month/week/agenda/year calendars, appointment/task/recurrence editors, reminders, phone, speed dial, contacts, notes and PWI |
-| Documents | Folder management and document properties |
-| Browser | Local interactive HTML, favorites and folder forms |
-| Media | Five-second generated tone, playlist, library and properties |
-| API catalog | All 110 public top-level SDK types, source descriptions, public signatures and nested types; related examples can be opened directly |
+| Input | Text, buttons, check boxes, three-state checks, radio buttons, choices, date and time fields, categories, trackbar |
+| Navigation | Tabs, wizard, popup menus, submenus, input dialogs, message boxes, scrolling, line scrolling, finger mouse |
+| Today | Rows, multi-line text and dividers |
+| PIM | Month, week, agenda and year calendars; appointment, task and recurrence editors; task list; attendees; reminders; phone; speed dial; contacts; notes; PWI |
+| Messaging | Account picker with unread counts |
+| Documents | Folders and document properties |
+| Browser | Local HTML, favorites and folder forms |
+| Media | Generated five-second tone, playlist, library and properties |
+| Feedback | Progress bar, wait cursor, undo and redo history |
+| Old-device display | 16-bit colour, unsmoothed VGA pixels and LCD tone for the current window |
+| API catalog | All 119 public SDK types with descriptions, signatures and nested types, linked to their examples |
 
-The catalog describes the matching SDK; it does not execute every method. On older Android versions, declarations that reference unavailable platform types show an error instead of their signatures. Example editors use synthetic data. Closing a new form example discards its edits; existing sample storage is unchanged. Phone examples do not place calls. The browser starts with local HTML. The bundled tone is generated for this example; no Microsoft/OEM media is included. PWI templates require a launcher resource pack.
+All examples use made-up data. Phone examples never dial. Closing a new-item form discards it. The tone is generated in code, so no audio file ships. PWI templates need a launcher resource pack. The catalog lists declarations; it does not run them. On old Android versions, a declaration that names a missing platform type shows an error in place of its signature.
 
-Regenerate the catalog after an SDK update, then check it against that SDK's AAR:
+After an SDK update, regenerate the catalog and check it against that AAR:
 
 ```sh
 python3 tools/generate_api_catalog.py /path/to/sdk/src/main/java/me/ancal/wmdroid/sdk
@@ -38,7 +39,7 @@ python3 tools/check_api_catalog.py libs/WMDroid-sdk.aar
 
 ## Build
 
-Copy the published `WMDroid-sdk.aar` to `libs/WMDroid-sdk.aar` at this repository's root. Use Java 17, Android SDK `android-35`, and Gradle compatible with Android Gradle Plugin `8.7.3`. No Gradle wrapper is included. Configure the Android SDK through `ANDROID_HOME` or a local `local.properties` file.
+Copy the published `WMDroid-sdk.aar` to `libs/WMDroid-sdk.aar`. You need Java 17, Android SDK `android-35` and a Gradle version that supports Android Gradle Plugin `8.7.3`. There is no Gradle wrapper. Point to the Android SDK with `ANDROID_HOME` or `local.properties`.
 
 ```sh
 gradle :sample:app:assembleDebug
@@ -46,10 +47,10 @@ gradle :widgets:app:assembleDebug
 gradle :today-probe:app:assembleDebug
 ```
 
-Run from the repository root. Each APK is written to `<project>/app/build/outputs/apk/`. The minimum Android API is 14 and target API is 35. Gradle downloads pinned dependencies from its configured repositories; offline builds need an existing Gradle cache. The projects use `desugar_jdk_libs:2.1.5` and `androidx.multidex:multidex:2.0.1`.
+Run these from the repository root. APKs are written to `<project>/app/build/outputs/apk/`. Minimum API 14, target API 35. Gradle downloads the pinned `desugar_jdk_libs:2.1.5` and `androidx.multidex:multidex:2.0.1`; offline builds need them in the Gradle cache.
 
-Install the desired example alongside WMDroid. Enable its providers in Today → Items. Each provider has its own opt-in toggle. Widgets data sources may need user configuration or credentials; do not put real credentials in source files or provider output. Microsoft/OEM resource packs are not bundled. `WmApplet` follows the host's selected pack asynchronously.
+Install an example next to WMDroid and turn its providers on in Today → Items. Each provider is off until you enable it. Some widget data sources need your own settings or API keys. Keep real keys out of source files and provider rows. Microsoft/OEM resource packs are not included. `WmApplet` picks up the launcher's pack in the background.
 
 ## License
 
-WMDroid-authored example code and project files use [WTFPL v2](LICENSE). Preserve each project's `LICENSE` and [NOTICE](NOTICE). The SDK retains Apache-2.0 and its applicable notices; dependencies keep their own licenses. Dependency notices are under `runtime-assets/third_party/`. These examples do not establish full Windows Mobile parity or live network-service compatibility on every Android version.
+WMDroid example code and project files are under [WTFPL v2](LICENSE). Keep each project's `LICENSE` and the [NOTICE](NOTICE). The SDK stays under Apache-2.0 with its notices, and dependencies keep their own licenses; their notices are in `runtime-assets/third_party/`. The examples do not claim full Windows Mobile parity or that every network service works on every Android version.
