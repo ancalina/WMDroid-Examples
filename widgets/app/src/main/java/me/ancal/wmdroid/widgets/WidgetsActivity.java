@@ -27,7 +27,7 @@ public final class WidgetsActivity extends WmApplet {
     private String language(){return WmStrings.language(this,getIntent().getStringExtra(LANGUAGE));}
     private String t(String authored){return WmStrings.text(this,language(),authored);}
     private String t(String authored,String key){return WmStrings.text(this,language(),authored,key);}
-    private String title(String id){switch(id){case "weather":return t("날씨");case "transit":return t("버스·지하철");case "splatnet":return t("스플래툰 3 스테이지");default:return t("배터리");}}
+    private String title(String id){switch(id){case "weather":return t("날씨");case "transit":return t("버스와 지하철");case "splatnet":return t("스플래툰 3 스테이지");default:return t("배터리");}}
     private static boolean known(String id){return Arrays.asList(KINDS).contains(id);}
     @Override public void onCreate(Bundle saved){super.onCreate(saved);prefs=getSharedPreferences("widgets",0);prefs.registerOnSharedPreferenceChangeListener(changes);String requested=saved==null?getIntent().getStringExtra("me.ancal.wmdroid.sdk.ROW"):saved.getString("kind");if(known(requested))kind=requested;tab=saved==null?0:saved.getInt("tab",0);show();}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);String requested=intent.getStringExtra("me.ancal.wmdroid.sdk.ROW");kind=known(requested)?requested:"";tab=0;show();}
@@ -76,7 +76,7 @@ public final class WidgetsActivity extends WmApplet {
         field(t("사용자 제목 (비우면 기본값)"),k+"title","",false);
         CheckBox automatic=new CheckBox(this);WmControls.check(automatic,regular);automatic.setText(t("내용에 맞춰 높이"));
         automatic.setChecked(prefs.getBoolean(k+"auto_height",!prefs.contains(k+"height")));form.addView(automatic,new LinearLayout.LayoutParams(-1,52));
-        EditText height=number(t("높이 · VGA 픽셀"),k+"height",WidgetRenderer.defaultHeight(kind),64,480);height.setEnabled(!automatic.isChecked());
+        EditText height=number(t("높이 (VGA 픽셀)"),k+"height",WidgetRenderer.defaultHeight(kind),64,480);height.setEnabled(!automatic.isChecked());
         automatic.setOnCheckedChangeListener((view,enabled)->{height.setEnabled(!enabled);prefs.edit().putBoolean(k+"auto_height",enabled).apply();});
         number(t("글자 크기"),k+"text_size",WmMetrics.TODAY_FONT,16,40);number(t("위아래 여백"),k+"padding",WmMetrics.INSET,0,32);
         check(t("제목 표시"),k+"show_title",true);check(t("갱신 시각 표시"),k+"show_time",true);check(t("굵은 글꼴","widgets.bold_face"),k+"bold",false);
@@ -86,18 +86,18 @@ public final class WidgetsActivity extends WmApplet {
     private void dataSettings(){switch(kind){
         case "weather":
             field(t("지역 이름"),"weather_label",t("서울"),false);field(t("위도"),"weather_lat","37.5665",false);field(t("경도"),"weather_lon","126.9780",false);
-            note(t("Open-Meteo · 인증키 불필요 · 약 15분 간격. 좌표는 날씨 제공자에게 전송됩니다."));break;
+            note(t("Open-Meteo 제공. 인증키 없이 약 15분 간격으로 갱신합니다. 좌표는 날씨 제공자에게 전송됩니다."));break;
         case "transit":
-            choice(t("정보 제공자"),"transit_provider","gbis",new String[]{"seoul_bus","seoul_subway","gbis","tago"},new String[]{t("서울 버스"),t("서울·수도권 지하철"),t("경기 버스 GBIS"),t("전국 버스 TAGO")});
+            choice(t("정보 제공자"),"transit_provider","gbis",new String[]{"seoul_bus","seoul_subway","gbis","tago"},new String[]{t("서울 버스"),t("서울과 수도권 지하철"),t("경기 버스 GBIS"),t("전국 버스 TAGO")});
             field(t("API 인증키 (일반 Decoding 키)"),"transit_key","",true);
             String service=prefs.getString("transit_provider","gbis");
             if("seoul_subway".equals(service)){field(t("역 이름"),"transit_station_name","시청",false);note(t("서울 실시간 지하철 전용 인증키가 필요합니다. 서울 API에서 제공하는 역만 지원하며 일부 수도권 구간은 제외됩니다."));}
             else{field(t("정류소 ID"),"transit_station_id","",false);field(t("노선 ID (서울 버스 필수)"),"transit_route_id","",false);if("tago".equals(service))field(t("도시 코드"),"transit_city_code","",false);}
             if(service.startsWith("seoul_")){check(t("서울 API HTTP 연결 허용"),"transit_allow_http",false);note(t("서울 공식 HTTP API에 연결하면 인증키가 암호화되지 않습니다. 자동으로 HTTP로 전환하지 않습니다."));}
-            note(t("실제 도착정보는 사용자 인증키·정류소 설정 후 표시됩니다. 하루 호출 한도는 제공자의 정책을 따릅니다."));break;
+            note(t("실제 도착정보는 사용자 인증키와 정류소 설정 후 표시됩니다. 하루 호출 한도는 제공자의 정책을 따릅니다."));break;
         case "splatnet":
             choice(t("모드"),"splatnet_mode","regular",new String[]{"regular","bankara_series","bankara_open","x"},new String[]{t("레귤러 매치"),t("카오폴리스 매치 챌린지"),t("카오폴리스 매치 오픈"),t("X 매치")});
-            note(t("Splatoon3.ink 공개 스케줄 · 텍스트만 표시 · Nintendo 로그인 불필요. SplatNet 3 계정 API가 아닙니다. 제공자 조건에 따라 새로 고침도 1시간 캐시를 따릅니다."));break;
+            note(t("Splatoon3.ink 공개 스케줄을 텍스트로만 표시합니다. Nintendo 로그인은 필요 없습니다. SplatNet 3 계정 API가 아닙니다. 제공자 조건에 따라 새로 고침도 1시간 캐시를 따릅니다."));break;
         default:break;
     }}
     private void refreshPreview(){if(destroyed||prefs==null||kind.isEmpty()||preview==null)return;

@@ -280,7 +280,7 @@ public final class SampleActivity extends WmApplet {
         void linkNotice(WmContactSummaryView.Link link){linkCount++;Toast.makeText(SampleActivity.this,text("외부 앱을 열지 않는 예제: ")+link.value,Toast.LENGTH_SHORT).show();}
         @Override public boolean back(){if(detailsEditor!=null){if(!detailsEditor.back())finishDetails(false);return true;}if(summary!=null){removeView(summary);summary=null;addView(list,new LinearLayout.LayoutParams(-1,-1));contactsCommands();}else closeContacts();return true;}
     }
-    private String infoText(){return text("SDK 버전 1\n이 샘플의 공개 카운터만 표시합니다.\n한글·영문, 탭, 하단 키를 사용합니다.");}
+    private String infoText(){return text("SDK 버전 1\n이 샘플의 공개 카운터만 표시합니다.\n한글과 영문, 탭, 하단 키를 사용합니다.");}
     private void calendarExample(){
         WmCalendarView calendar=new WmCalendarView(this,regular,WmStrings.locale(language));
         java.util.Calendar now=java.util.Calendar.getInstance();calendar.setRange(now.get(java.util.Calendar.YEAR),now.get(java.util.Calendar.MONTH)+1,now.get(java.util.Calendar.DAY_OF_MONTH),WmCalendarView.WEEK);

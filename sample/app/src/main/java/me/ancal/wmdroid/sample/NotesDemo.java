@@ -57,7 +57,7 @@ final class NotesDemo extends LinearLayout implements WmControls.BackHandler,WmC
         notes.restoreInteractionState(state.getBundle("notes_interaction"));changed.run();
     }
     @Override public void onWmLanguageChanged(String language){
-        this.language=WmStrings.language(getContext(),language);notice.setText(text("합성 일반 텍스트 예제 · 최대 8192자"));
+        this.language=WmStrings.language(getContext(),language);notice.setText(text("합성 일반 텍스트 예제 (최대 8192자)"));
         notes.onWmLanguageChanged(language);refresh();
     }
     @Override public boolean back(){if(notes.back())return true;if(notes.isEditing())finish(false);else close.run();return true;}
